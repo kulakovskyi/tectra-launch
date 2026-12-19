@@ -1,4 +1,5 @@
 import {
+  MeshPhysicalMaterial,
   AdditiveBlending,
   BackSide,
   Color,
@@ -490,15 +491,20 @@ export class RocketScene {
 
   private buildAstronaut(root: Object3D): void {
     root.traverse((object) => {
-      const mesh = object as Mesh<never, MeshStandardMaterial>;
+      const mesh = object as Mesh<never, MeshPhysicalMaterial>;
       if (!mesh.isMesh) return;
+      mesh.material.specularColorMap = null;
+      mesh.material.specularIntensityMap = null;
+      mesh.material.bumpMap = mesh.material.normalMap;
+      mesh.material.bumpScale = 0.6;
+      mesh.material.normalMap = null;
       mesh.material.envMapIntensity = 0.7;
       mesh.material.roughness = Math.max(mesh.material.roughness, 0.45);
       mesh.material.onBeforeCompile = (shader) => {
         shader.fragmentShader = shader.fragmentShader
           .replace(
             '#include <map_fragment>',
-            '#include <map_fragment>\nfloat visorMask = 1.0 - smoothstep(0.06, 0.16, dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114)));',
+            '#include <map_fragment>\nfloat visorMask = 1.0 - smoothstep(0.05, 0.11, dot(texture2D(map, vMapUv, 5.0).rgb, vec3(0.299, 0.587, 0.114)));\nvisorMask *= 1.0 - smoothstep(0.08, 0.2, dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114)));',
           )
           .replace(
             '#include <metalnessmap_fragment>',

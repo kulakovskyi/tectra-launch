@@ -6,6 +6,7 @@ import { LAUNCH_SCROLL_EASE, LOOP_BURN_SECONDS, LOOP_LAND_SECONDS, LOOP_PUSH } f
 import { spinFavicon } from '../../functions/favicon.function';
 import { LaunchSoundService } from '../../services/launch-sound.service';
 import { TopBarComponent } from '../top-bar/top-bar.component';
+import { renderedOpacity } from '../../functions/rendered-opacity.function';
 
 @Component({
   selector: 'lx-launch-layout',
@@ -80,6 +81,7 @@ export class LaunchLayoutComponent {
 
     const revealAt = 0.25;
     const slots: Partial<Record<StageSlot, DOMRect>> = {};
+    const slotOpacity: Partial<Record<StageSlot, number>> = {};
     let last = performance.now();
     let frameId = 0;
     const loop = (now: number) => {
@@ -111,13 +113,19 @@ export class LaunchLayoutComponent {
 
       const screens = clamp(lenis.scroll / height, 0, STORY_SCREENS);
       const story = storyAt(screens);
-      for (const name of Object.keys(slots) as StageSlot[]) delete slots[name];
+      for (const name of Object.keys(slots) as StageSlot[]) {
+        delete slots[name];
+        delete slotOpacity[name];
+      }
       for (const [name, element] of this.clock.slots) {
         const shown =
           typeof element.checkVisibility === 'function'
             ? element.checkVisibility({ opacityProperty: true, visibilityProperty: true })
             : true;
-        if (shown) slots[name] = element.getBoundingClientRect();
+        if (shown) {
+          slots[name] = element.getBoundingClientRect();
+          slotOpacity[name] = renderedOpacity(element);
+        }
       }
       stage.render({
         story,
@@ -128,6 +136,7 @@ export class LaunchLayoutComponent {
         pointerActive: pointer.active,
         revealAt,
         slots,
+        slotOpacity,
         warp,
         landing,
         overscroll: over,

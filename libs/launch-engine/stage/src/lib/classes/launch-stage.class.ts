@@ -1,4 +1,9 @@
 import {
+  AddEquation,
+  CustomBlending,
+  SrcAlphaFactor,
+  SrcColorFactor,
+  ZeroFactor,
   ACESFilmicToneMapping,
   AmbientLight,
   Camera,
@@ -70,6 +75,18 @@ export class LaunchStage {
   private readonly holeCopy = new FullscreenPass(COPY_FRAGMENT, { uMap: { value: null } });
   private readonly warpTarget = new WebGLRenderTarget(1, 1, { type: HalfFloatType });
   private readonly warpCopy = new FullscreenPass(COPY_FRAGMENT, { uMap: { value: null } });
+  private readonly viewFade = new FullscreenPass(
+    KEEP_FRAGMENT,
+    { uKeep: { value: 1 } },
+    {
+      blending: CustomBlending,
+      blendEquation: AddEquation,
+      blendSrc: ZeroFactor,
+      blendDst: SrcColorFactor,
+      blendSrcAlpha: ZeroFactor,
+      blendDstAlpha: SrcAlphaFactor,
+    },
+  );
   private warpQuality = 0.75;
   private warpFrame = 1 / 60;
   private readonly collapse = new FullscreenPass(COLLAPSE_FRAGMENT, {
@@ -418,9 +435,10 @@ export class LaunchStage {
       u['uCameraRight'].value.set(1, 0, 0);
       this.loneDisc.rotation.set(0.25 + Math.sin(time * 0.6) * 0.1, -0.35 + Math.sin(time * 0.4) * 0.2, time * 0.4);
     }
-    this.renderView(this.engineView, this.engineCamera, slots.engineCard);
-    this.renderView(this.discView, this.discCamera, slots.miniDisc);
-    this.renderView(this.satView, this.satCamera, slots.miniSat);
+    const fade = input.slotOpacity;
+    this.renderView(this.engineView, this.engineCamera, slots.engineCard, fade.engineCard);
+    this.renderView(this.discView, this.discCamera, slots.miniDisc, fade.miniDisc);
+    this.renderView(this.satView, this.satCamera, slots.miniSat, fade.miniSat);
     this.renderPip(input);
   }
 
@@ -452,11 +470,11 @@ export class LaunchStage {
     astronaut.scale.set(1 + breath * 0.004, 1, 1 + breath * 0.004);
     this.pipCamera.position.set(0, 0.6, 1.75);
     this.pipCamera.lookAt(0, 0.5, 0);
-    this.renderView(this.pipView, this.pipCamera, rect);
+    this.renderView(this.pipView, this.pipCamera, rect, input.slotOpacity.pip);
   }
 
-  private renderView(scene: Scene, camera: Camera, rect: DOMRect | undefined): void {
-    if (!rect || rect.width < 4 || rect.height < 4) return;
+  private renderView(scene: Scene, camera: Camera, rect: DOMRect | undefined, opacity = 1): void {
+    if (!rect || rect.width < 4 || rect.height < 4 || opacity < 0.002) return;
     if (rect.right < 0 || rect.left > this.width || rect.bottom < 0 || rect.top > this.height) return;
     const renderer = this.front;
     const x = rect.left;
@@ -470,6 +488,10 @@ export class LaunchStage {
     renderer.setScissor(x, y, rect.width, rect.height);
     renderer.clearDepth();
     renderer.render(scene, camera);
+    if (opacity < 0.998) {
+      this.viewFade.uniforms['uKeep'].value = opacity;
+      this.viewFade.render(renderer);
+    }
     renderer.setScissorTest(false);
     renderer.setViewport(0, 0, this.width, this.height);
   }
@@ -484,6 +506,7 @@ export class LaunchStage {
     this.holeCopy.dispose();
     this.warpTarget.dispose();
     this.warpCopy.dispose();
+    this.viewFade.dispose();
     this.warp.dispose();
     this.back.dispose();
     this.front.dispose();
@@ -504,6 +527,13 @@ function placeCamera(camera: PerspectiveCamera, size: number): void {
   camera.position.set(0, 0, distance);
   camera.lookAt(0, 0, 0);
 }
+
+const KEEP_FRAGMENT = /* glsl */ `
+uniform float uKeep;
+void main() {
+  gl_FragColor = vec4(uKeep);
+}
+`;
 
 const COPY_FRAGMENT = /* glsl */ `
 precision highp float;

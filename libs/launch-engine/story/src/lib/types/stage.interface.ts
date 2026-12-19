@@ -13,6 +13,7 @@ export interface StageInput {
   readonly pointerActive: boolean;
   readonly revealAt: number;
   readonly slots: Partial<Record<StageSlot, DOMRect>>;
+  readonly slotOpacity: Partial<Record<StageSlot, number>>;
   readonly warp: number;
   readonly landing: number;
   readonly overscroll: number;
