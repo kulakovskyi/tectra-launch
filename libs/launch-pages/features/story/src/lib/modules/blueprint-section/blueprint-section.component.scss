@@ -1,0 +1,295 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.lx-blueprint__grid {
+  --o: 1;
+  position: fixed;
+  inset: -150vmax;
+  z-index: 0;
+  opacity: var(--o);
+  background-image:
+    linear-gradient(rgb(26 26 26 / 0.07), rgb(26 26 26 / 0.07)), linear-gradient(rgb(26 26 26 / 0.07), rgb(26 26 26 / 0.07)),
+    linear-gradient(rgb(26 26 26 / 0.025), rgb(26 26 26 / 0.025)), linear-gradient(rgb(26 26 26 / 0.025), rgb(26 26 26 / 0.025));
+  background-size:
+    0.78rem 1.5px,
+    1.5px 0.78rem,
+    100% 1px,
+    1px 100%;
+  background-repeat: repeat;
+  background-position:
+    2.73rem 3.08rem,
+    3.08rem 2.73rem,
+    0 0,
+    0 0;
+}
+
+.lx-blueprint__grid {
+  background:
+    radial-gradient(circle at center, transparent 0 0) 0 0 / 6.25rem 6.25rem,
+    linear-gradient(to right, rgb(26 26 26 / 0.035) 1px, transparent 1px) 0 0 / 6.25rem 6.25rem,
+    linear-gradient(to bottom, rgb(26 26 26 / 0.035) 1px, transparent 1px) 0 0 / 6.25rem 6.25rem,
+    linear-gradient(
+        to right,
+        transparent calc(50% - 0.4rem),
+        rgb(26 26 26 / 0.09) calc(50% - 0.4rem) calc(50% + 0.4rem),
+        transparent calc(50% + 0.4rem)
+      )
+      0 calc(3.125rem - 1px) / 6.25rem 2px no-repeat,
+    linear-gradient(
+        to bottom,
+        transparent calc(50% - 0.4rem),
+        rgb(26 26 26 / 0.09) calc(50% - 0.4rem) calc(50% + 0.4rem),
+        transparent calc(50% + 0.4rem)
+      )
+      calc(3.125rem - 1px) 0 / 2px 6.25rem no-repeat;
+}
+
+.lx-blueprint__slot,
+.lx-blueprint__frame {
+  position: fixed;
+  left: max(0.75rem, 0.6vw);
+  top: calc(var(--lx-vh) * 0.125);
+  width: min(34.5vw, calc(var(--lx-vh) * 0.56));
+  height: calc(var(--lx-vh) * 0.83);
+}
+
+.lx-blueprint__frame {
+  --in: 0;
+  opacity: var(--in);
+}
+
+.lx-blueprint__cut {
+  position: absolute;
+  inset: 0;
+}
+
+.lx-blueprint__meta {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  right: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.15rem 3.6rem;
+  justify-content: start;
+  margin: 0;
+  font: 400 0.5625rem/1.2 var(--lx-mono);
+  color: var(--lx-ink);
+
+  div {
+    display: flex;
+    gap: 0.6em;
+  }
+
+  dt {
+    color: var(--lx-ash);
+  }
+
+  dd {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+}
+
+.lx-blueprint__meta-date {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.lx-blueprint__dot {
+  position: relative;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--lx-red);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: lx-breathe 2.4s ease-out infinite;
+  }
+}
+
+@keyframes lx-breathe {
+  from {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.lx-blueprint__markers {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lx-blueprint__marker {
+  position: absolute;
+  right: 13%;
+  top: calc(28% + var(--k) * 20%);
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    width: 2.2rem;
+    border-top: 1px solid rgb(26 26 26 / 0.35);
+    transform: rotate(-24deg);
+    transform-origin: right;
+  }
+}
+
+.lx-blueprint__marker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.12rem 0.45rem 0.12rem 0.15rem;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(26 26 26 / 0.2);
+  color: var(--lx-ash);
+  font: 600 0.5rem/1 var(--lx-sans);
+  transition:
+    background-color 0.3s ease-out,
+    color 0.3s ease-out;
+
+  b {
+    display: inline-grid;
+    place-items: center;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: rgb(26 26 26 / 0.12);
+    font-size: 0.45rem;
+  }
+}
+
+.lx-blueprint__marker--on .lx-blueprint__marker-pill {
+  background: #1a1a1a;
+  color: #f2f2f2;
+
+  b {
+    background: #f2f2f2;
+    color: #1a1a1a;
+  }
+}
+
+.lx-blueprint__steps {
+  position: fixed;
+  left: 54vw;
+  right: 3vw;
+  top: calc(var(--lx-vh) * 0.5);
+}
+
+.lx-blueprint__step {
+  --focus: 0;
+  --y: 0;
+  --tilt: 0;
+  --gone: 0;
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: calc((0.1 + 0.9 * var(--focus)) * (1 - var(--tilt) * 0.8) * (1 - min(1, var(--gone))));
+  transform: translateY(calc(var(--y) * var(--lx-vh)));
+  filter: blur(calc((1 - var(--focus)) * 1.5px));
+}
+
+.lx-blueprint__step-label {
+  margin: 0 0 0.7rem;
+  font: 600 0.75rem/1 var(--lx-sans);
+  color: var(--lx-ash);
+  opacity: var(--focus);
+
+  b {
+    display: inline-grid;
+    place-items: center;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-right: 0.2rem;
+    border-radius: 50%;
+    background: #1a1a1a;
+    color: #f2f2f2;
+    font-size: 0.5rem;
+  }
+}
+
+.lx-blueprint__step-text {
+  margin: 0;
+  max-width: 14em;
+  color: color-mix(in srgb, var(--lx-ink) calc(var(--focus) * 100%), #aaa);
+  font: 600 clamp(1.5rem, 2.85vw, 3.4rem) / 1.04 var(--lx-sans);
+  letter-spacing: -0.02em;
+}
+
+.lx-blueprint__step--media {
+  display: flex;
+  align-items: center;
+  gap: 3.4vw;
+  margin-left: -15.4vw;
+}
+
+.lx-blueprint__mini {
+  flex: none;
+  width: 9vw;
+  aspect-ratio: 1;
+  opacity: var(--focus);
+}
+
+.lx-blueprint__mini-view {
+  position: absolute;
+  inset: 2px;
+}
+
+@media (max-aspect-ratio: 4 / 5) {
+  .lx-blueprint__slot,
+  .lx-blueprint__frame {
+    left: 4vw;
+    top: calc(var(--lx-vh) * 0.09);
+    width: min(62vw, calc(var(--lx-vh) * 0.4));
+    height: calc(var(--lx-vh) * 0.6);
+  }
+
+  .lx-blueprint__markers {
+    display: none;
+  }
+
+  .lx-blueprint__steps {
+    left: 6vw;
+    right: 6vw;
+    top: calc(var(--lx-vh) * 0.74);
+  }
+
+  .lx-blueprint__step {
+    transform: translateY(calc(var(--y) * var(--lx-vh) * 0.5));
+  }
+
+  .lx-blueprint__step--media {
+    margin-left: 0;
+  }
+
+  .lx-blueprint__mini {
+    width: 4.5rem;
+  }
+
+  .lx-blueprint__step-text {
+    font-size: 1.05rem;
+  }
+}

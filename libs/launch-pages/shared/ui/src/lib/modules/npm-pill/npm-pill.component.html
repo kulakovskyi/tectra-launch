@@ -1,0 +1,12 @@
+<span class="lx-npm-pill__command"><span class="lx-npm-pill__prompt">$</span> {{ command() }}</span>
+<button txButton unstyled type="button" class="lx-npm-pill__copy" (click)="copy()" [attr.aria-label]="'Copy ' + command()">
+  <span class="lx-npm-pill__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="lx-npm-pill__label">
+    <span class="lx-npm-pill__word lx-npm-pill__word--copy">COPY</span>
+    <span class="lx-npm-pill__word lx-npm-pill__word--done">COPIED</span>
+  </span>
+  <svg viewBox="0 0 12 12" aria-hidden="true">
+    <circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.2" />
+    <circle cx="6" cy="6" r="2" fill="currentColor" />
+  </svg>
+</button>

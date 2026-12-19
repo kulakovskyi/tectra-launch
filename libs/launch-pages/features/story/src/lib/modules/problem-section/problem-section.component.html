@@ -1,0 +1,15 @@
+<section class="lx-problem" aria-label="The problem">
+  <h2 #first class="lx-problem__line lx-problem__line--first">
+    @for (line of copy.first; track line) {
+      <span>{{ line }}</span>
+    }
+  </h2>
+  <div class="lx-problem__second">
+    <h2 #second class="lx-problem__line">
+      @for (line of copy.second; track line) {
+        <span>{{ line }}</span>
+      }
+    </h2>
+    <p #note class="lx-problem__note">{{ copy.footnote }}</p>
+  </div>
+</section>

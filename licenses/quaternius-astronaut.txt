@@ -1,0 +1,4 @@
+apps/launch/public/models/astronaut-rig.glb
+
+Rigged astronaut by Quaternius, from Poly Pizza (https://poly.pizza/m/3hC2i0CTuO).
+License: CC0 1.0 (public domain). Used only for the soft wall shadow; trimmed to the Wave and Idle_Neutral clips.

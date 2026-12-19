@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  position: relative;
+  --lx-vh: 100svh;
+}
+
+.lx-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lx-layer--base {
+  z-index: 0;
+  background: var(--lx-paper);
+}
+
+.lx-layer--back {
+  z-index: 1;
+  display: block;
+}
+
+.lx-layer--front {
+  z-index: 3;
+  display: block;
+}
+
+.lx-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lx-scroll-room {
+  height: var(--lx-story-height, 2000vh);
+}

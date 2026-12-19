@@ -1,0 +1,21 @@
+<header #bar class="lx-top-bar__head">
+  <a
+    class="lx-top-bar__logo"
+    href="#"
+    aria-label="tectra launch, back to the start"
+    (click)="$event.preventDefault(); clock.scrollTo(0, 2)"
+  >
+    <lx-logo [compact]="true" />
+  </a>
+  <button type="button" class="lx-top-bar__sound" data-sound-switch [attr.aria-pressed]="clock.soundOn()" (click)="toggleSound()">
+    <span class="lx-top-bar__sound-label">{{ clock.soundOn() ? 'Sound on' : 'Click for sound' }}</span>
+    <span class="lx-top-bar__wave" aria-hidden="true">
+      @for (bar of bars; track bar) {
+        <i [style.--i]="bar"></i>
+      }
+    </span>
+  </button>
+</header>
+<div #pill class="lx-top-bar__pill">
+  <lx-npm-pill />
+</div>

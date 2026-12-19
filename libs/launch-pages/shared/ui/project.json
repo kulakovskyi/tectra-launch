@@ -1,0 +1,9 @@
+{
+  "name": "launch-pages-shared-ui",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/launch-pages/shared/ui/src",
+  "prefix": "lx",
+  "projectType": "library",
+  "tags": ["type:shared", "scope:launch"],
+  "targets": {}
+}

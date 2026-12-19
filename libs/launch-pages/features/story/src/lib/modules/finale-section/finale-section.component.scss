@@ -1,0 +1,137 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.lx-finale__headline {
+  --o: 0;
+  --y: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  opacity: var(--o);
+  transform: translateY(calc(var(--y) * 1px));
+  filter: blur(calc((1 - var(--o)) * 6px));
+
+  h2 {
+    margin: 0;
+    color: #f4f4f4;
+    font: 700 clamp(2rem, 3.6vw, 3.6rem) / 1 var(--lx-sans);
+    letter-spacing: -0.035em;
+    text-shadow: 0 0 40px rgb(0 0 0 / 0.4);
+  }
+
+  lx-npm-pill {
+    pointer-events: auto;
+  }
+}
+
+.lx-finale__footer {
+  --o: 0;
+  --a: 0;
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: min(42rem, 80vw);
+  color: #d8d8d8;
+  opacity: var(--o);
+  transform: translateX(-50%) scale(calc(1 + 1.4 * var(--a) * var(--a)));
+  filter: blur(calc(var(--a) * 14px));
+}
+
+.lx-finale__word {
+  margin: 0 0 1.2rem;
+  --lx-logo-cut: #000;
+
+  lx-logo {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 1rem;
+    color: #e8e8e8;
+    font-size: clamp(1.8rem, 3.4vw, 3.2rem);
+  }
+}
+
+.lx-finale__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 1.5rem;
+  font: 600 0.625rem/1.5 var(--lx-sans);
+}
+
+.lx-finale__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    color: #d8d8d8;
+    text-decoration: none;
+    transition: color 0.2s ease-out;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+      text-decoration: underline;
+    }
+  }
+}
+
+.lx-finale__index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 0.5rem/1.5 var(--lx-mono);
+  color: #8a8a8a;
+}
+
+.lx-finale__meta {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font: 400 0.5625rem/1.5 var(--lx-mono);
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.lx-finale__rights {
+  display: flex;
+  justify-content: space-between;
+  margin: 2rem 0 0;
+  font: 400 0.5rem/1 var(--lx-mono);
+  color: #6f6f6f;
+}
+
+.lx-finale__motto {
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .lx-finale__footer {
+    top: 56%;
+    width: 88vw;
+  }
+
+  .lx-finale__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .lx-finale__rights {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .lx-finale__headline h2 {
+    font-size: 2.1rem;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "launch-pages-story",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/launch-pages/features/story/src",
+  "prefix": "lx",
+  "projectType": "library",
+  "tags": ["type:feature", "scope:launch"],
+  "targets": {}
+}

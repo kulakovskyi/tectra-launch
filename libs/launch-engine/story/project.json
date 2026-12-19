@@ -1,0 +1,9 @@
+{
+  "name": "launch-engine-story",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/launch-engine/story/src",
+  "prefix": "lx",
+  "projectType": "library",
+  "tags": ["type:util", "scope:launch"],
+  "targets": {}
+}

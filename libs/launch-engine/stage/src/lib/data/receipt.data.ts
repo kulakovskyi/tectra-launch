@@ -1,0 +1,16 @@
+export const RECEIPT_CLOTH = {
+  columns: 12,
+  rows: 24,
+  gravity: 2200,
+  damping: 3.2,
+  iterations: 12,
+  settle: 160,
+  bend: 0.6,
+  windRadius: 200,
+  lift: 1500,
+  drag: 700,
+  flutter: 1700,
+  rate: 22,
+  pointerRadius: 160,
+  pointerPush: 2600,
+};

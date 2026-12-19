@@ -1,0 +1,125 @@
+<div #curtain class="lx-track__curtain" aria-hidden="true">
+  <svg viewBox="0 0 1705 1705">
+    <circle cx="852.5" cy="852.5" r="852.5" fill="#d9d9d9" />
+    <circle cx="852.5" cy="852.5" r="805.5" fill="#e4e4e4" />
+    <circle cx="852.5" cy="852.5" r="774.5" fill="#d1d1d1" />
+  </svg>
+</div>
+<div #strip class="lx-track__strip">
+  <section class="lx-track__claim" aria-label="Free to use">
+    <div class="lx-track__claim-head">
+      <span class="lx-track__claim-icons" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h2>
+        @for (line of copy.claim; track line) {
+          <span>{{ line }}</span>
+        }
+      </h2>
+    </div>
+    <p class="lx-track__shrug">
+      @for (line of copy.shrug; track line) {
+        <span>{{ line }}</span>
+      }
+    </p>
+    <a txButton size="small" rounded severity="secondary" class="lx-track__star" [href]="copy.starHref" target="_blank" rel="noopener">
+      {{ copy.star }} <span aria-hidden="true">★</span>
+    </a>
+  </section>
+
+  <figure class="lx-track__receipt" aria-label="A receipt for the kit">
+    <div class="lx-track__receipt-paper" lxSlot="receipt">
+      <p class="lx-track__receipt-title">{{ receipt.title }}</p>
+      <p class="lx-track__receipt-rule">-----------------------------------</p>
+      @for (line of receipt.lines; track line[0]) {
+        <p class="lx-track__receipt-row">
+          <span>{{ line[0] }}:</span><span>{{ line[1] }}</span>
+        </p>
+      }
+      <p class="lx-track__receipt-rule">-----------------------------------</p>
+      @for (line of receipt.totals; track line[0]) {
+        <p class="lx-track__receipt-row">
+          <span>{{ line[0] }}:</span><span>{{ line[1] }}</span>
+        </p>
+      }
+      <p class="lx-track__receipt-rule">===================================</p>
+      <p class="lx-track__receipt-row lx-track__receipt-total">
+        <span>{{ receipt.total[0] }}:</span><span>{{ receipt.total[1] }}</span>
+      </p>
+      @for (line of receipt.terms; track line) {
+        <p class="lx-track__receipt-note">{{ line }}</p>
+      }
+      <svg class="lx-track__receipt-stamp" viewBox="0 0 80 80" aria-hidden="true">
+        <path
+          d="M40 6 L48 30 L74 30 L53 45 L61 70 L40 55 L19 70 L27 45 L6 30 L32 30 Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <circle cx="40" cy="40" r="37" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" />
+      </svg>
+      @for (line of receipt.footer; track line) {
+        <p class="lx-track__receipt-note lx-track__receipt-center">{{ line }}</p>
+      }
+      <p class="lx-track__receipt-mark">MIT</p>
+    </div>
+  </figure>
+
+  <section class="lx-track__docs" aria-label="Documentation">
+    <h2>
+      @for (line of copy.docs; track line) {
+        <span>{{ line }}</span>
+      }
+    </h2>
+    <a txButton size="small" rounded severity="secondary" class="lx-track__docs-link" [href]="copy.docsHref" target="_blank" rel="noopener"
+      >{{ copy.docsLink }} →</a
+    >
+    <div class="lx-track__card">
+      <tx-tag class="lx-track__card-tab" [value]="copy.cardTab" severity="secondary" />
+      <p class="lx-track__card-title">{{ copy.cardTitle }}</p>
+      <div class="lx-track__card-view" lxSlot="engineCard"></div>
+    </div>
+  </section>
+
+  <section class="lx-track__xray" aria-label="Theming">
+    <div class="lx-track__xray-card" lxSlot="xrayCard">
+      <span class="lx-track__xray-tab">{{ copy.xrayTab }}</span>
+      <p class="lx-track__xray-title">{{ copy.xrayTitle }}</p>
+    </div>
+    <p class="lx-track__xray-text">
+      @for (line of copy.xrayText; track line) {
+        <span>{{ line }}</span>
+      }
+    </p>
+  </section>
+
+  <section #wall class="lx-track__wall" aria-label="The station window" lxSlot="wall">
+    <div #windows class="lx-wall__windows">
+      <svg #wallSvg class="lx-wall__svg" aria-hidden="true">
+        <defs>
+          <pattern id="lx-tiles" width="96" height="96" patternUnits="userSpaceOnUse">
+            <rect width="96" height="96" fill="#e4e4e4" />
+            <path d="M96 0H0V96" fill="none" stroke="#d6d6d6" stroke-width="1.5" />
+          </pattern>
+          <linearGradient id="lx-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#040b1a" stop-opacity="0.18" />
+            <stop offset="0.32" stop-color="#d8e4f2" stop-opacity="0.12" />
+            <stop offset="0.42" stop-color="#040b1a" stop-opacity="0.1" />
+            <stop offset="1" stop-color="#040b1a" stop-opacity="0.24" />
+          </linearGradient>
+        </defs>
+        <path #wallShape class="lx-wall__shape" fill="url(#lx-tiles)" fill-rule="evenodd" d="" />
+        <g #glass class="lx-wall__glass"></g>
+        <g #bezel class="lx-wall__bezel"></g>
+      </svg>
+    </div>
+    <div #shadow class="lx-wall__astronaut" lxSlot="shadow" aria-hidden="true"></div>
+    <figure class="lx-wall__quote">
+      <blockquote>“{{ wallCopy.quote }}”</blockquote>
+      <figcaption>
+        {{ wallCopy.author }} — <i>{{ wallCopy.source }}</i>
+      </figcaption>
+    </figure>
+    <button txButton size="small" rounded severity="secondary" type="button" #replayButton class="lx-wall__replay" (click)="replay()">
+      {{ wallCopy.replay }} ↺
+    </button>
+  </section>
+</div>

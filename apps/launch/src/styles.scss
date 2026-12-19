@@ -1,0 +1,67 @@
+:root {
+  --lx-display: 'Michroma', 'Arial Black', sans-serif;
+  --lx-sans: 'Inter Variable', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --lx-mono: 'Space Mono', ui-monospace, monospace;
+  --lx-paper: #e4e4e4;
+  --lx-ink: #1a1a1a;
+  --lx-red: #ff0408;
+  --lx-red-deep: #7a0002;
+  --lx-mist: #d1d1d1;
+  --lx-fog: #c6c6c6;
+  --lx-smoke: #979797;
+  --lx-ash: #646464;
+  --lx-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--lx-paper);
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  --tx-font-family: var(--lx-sans);
+  margin: 0;
+  background: var(--lx-paper);
+  color: var(--lx-ink);
+  font: 400 15px/1.5 var(--lx-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: var(--lx-red);
+  color: #fff;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lx-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

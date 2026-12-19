@@ -1,0 +1,39 @@
+name: Bug
+description: Something in the launch looks or behaves wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot or clip
+      description: Drag images or a short video here.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 140 on macOS, Safari on iPhone 16
+    validations:
+      required: true
+  - type: dropdown
+    id: scene
+    attributes:
+      label: Where
+      options:
+        - Discs and the paper tear
+        - Blueprint and countdown
+        - Launch and staging
+        - Receipt, docs and the x-ray card
+        - Station window
+        - Live broadcast
+        - Black hole and footer
+        - Warp back to the start
+        - Sound
+    validations:
+      required: true

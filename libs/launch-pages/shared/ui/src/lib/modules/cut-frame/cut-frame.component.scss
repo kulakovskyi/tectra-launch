@@ -1,0 +1,40 @@
+:host {
+  position: relative;
+  display: block;
+  --lx-cut: 3rem;
+}
+
+:host::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--lx-red);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--lx-cut)) 0,
+    100% var(--lx-cut),
+    100% 100%,
+    0 100%,
+    0 0,
+    2px 2px,
+    2px calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) calc(var(--lx-cut) + 0.83px),
+    calc(100% - var(--lx-cut) - 0.83px) 2px,
+    2px 2px
+  );
+  pointer-events: none;
+}
+
+.lx-cut-frame__tab {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 0.2rem 0.45rem 0.15rem;
+  border-radius: 3px 3px 0 0;
+  background: var(--lx-red);
+  color: #fff;
+  font: 700 0.625rem/1 var(--lx-mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}

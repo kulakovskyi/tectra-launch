@@ -1,0 +1,87 @@
+{
+  "name": "launch",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "lx",
+  "sourceRoot": "apps/launch/src",
+  "tags": ["type:app", "scope:launch"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/launch",
+        "index": "apps/launch/src/index.html",
+        "browser": "apps/launch/src/main.ts",
+        "tsConfig": "apps/launch/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/launch/public"
+          },
+          {
+            "glob": "*.txt",
+            "input": "licenses",
+            "output": "licenses"
+          }
+        ],
+        "styles": [
+          "node_modules/@fontsource/michroma/400.css",
+          "node_modules/@fontsource/space-mono/400.css",
+          "node_modules/@fontsource/space-mono/700.css",
+          "node_modules/@fontsource-variable/inter/index.css",
+          "apps/launch/src/styles.scss"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/launch/src/environments/environment.ts",
+              "with": "apps/launch/src/environments/environment.prod.ts"
+            }
+          ],
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1.5mb",
+              "maximumError": "3mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "16kb",
+              "maximumError": "24kb"
+            }
+          ],
+          "outputHashing": "all",
+          "sourceMap": false
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "launch:build:production"
+        },
+        "development": {
+          "buildTarget": "launch:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4740,
+        "host": "127.0.0.1"
+      }
+    }
+  }
+}

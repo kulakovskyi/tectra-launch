@@ -1,0 +1,115 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lx-hero {
+  --leave: 0;
+  --landing: 0;
+  --hush: 0;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: clamp(4.5rem, 9vh, 8.6rem);
+  opacity: calc(1 - var(--leave));
+  transform: translateY(calc(pow(var(--leave), 1.3) * -5.5 * var(--lx-vh) / 100))
+    scale(calc(1 + 0.16 * var(--leave) + 0.16 * var(--landing)));
+  transform-origin: 50% 80%;
+  filter: blur(calc(14px * var(--landing)));
+}
+
+.lx-hero__words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 22rem;
+  text-align: center;
+  color: var(--lx-ink);
+  opacity: calc(1 - 0.7 * var(--hush));
+  filter: blur(calc(0.5rem * var(--hush)));
+}
+
+.lx-hero__logo {
+  margin: 0 0 1.4rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.lx-hero__tagline {
+  margin: 0;
+  font: 600 0.8125rem/1.25 var(--lx-sans);
+  letter-spacing: -0.005em;
+}
+
+.lx-hero__easy {
+  margin: 1.1rem 0 0;
+  font: 600 0.8125rem/1.25 var(--lx-sans);
+
+  em {
+    font-style: italic;
+  }
+}
+
+.lx-hero__prompt {
+  --in: 0;
+  position: absolute;
+  top: clamp(7.5rem, 15vh, 11rem);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.2rem 3rem;
+  border: 0;
+  background: radial-gradient(closest-side, rgb(228 228 228 / 0.94), rgb(228 228 228 / 0.58) 60%, rgb(228 228 228 / 0));
+  color: var(--lx-ink);
+  font: 700 0.75rem/1 var(--lx-sans);
+  opacity: var(--in);
+  transform: translateX(-50%) scale(calc(0.98 + 0.02 * var(--in)));
+  pointer-events: none;
+
+  svg {
+    width: 2.6rem;
+    height: 0.8rem;
+  }
+}
+
+.lx-hero__next {
+  --in: 0;
+  position: fixed;
+  left: 50%;
+  bottom: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 1.5rem;
+  padding: 0 0.3rem 0 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: #d4d4d4;
+  color: var(--lx-ink);
+  font: 600 0.625rem/1 var(--lx-sans);
+  opacity: var(--in);
+  transform: translate(-50%, calc((1 - var(--in)) * 160%));
+  cursor: pointer;
+  pointer-events: auto;
+
+  svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--lx-red);
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lx-hero {
+    padding: 4.5rem 1.5rem 0;
+  }
+}

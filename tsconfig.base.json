@@ -1,0 +1,28 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "module": "preserve",
+    "emitDecoratorMetadata": false,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "strict": true,
+    "isolatedModules": true,
+    "paths": {
+      "@launch-engine/stage": ["./libs/launch-engine/stage/src/index.ts"],
+      "@launch-engine/story": ["./libs/launch-engine/story/src/index.ts"],
+      "@launch-pages/shared/app-core": ["./libs/launch-pages/shared/app-core/src/index.ts"],
+      "@launch-pages/shared/ui": ["./libs/launch-pages/shared/ui/src/index.ts"],
+      "@launch-pages/shell": ["./libs/launch-pages/shell/src/index.ts"],
+      "@launch-pages/story": ["./libs/launch-pages/features/story/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "tectra Launch",
+  "short_name": "Launch",
+  "description": "The tectra Angular UI kit, presented as a rocket launch.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e4e4e4",
+  "theme_color": "#e4e4e4",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

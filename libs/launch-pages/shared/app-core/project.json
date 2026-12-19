@@ -1,0 +1,9 @@
+{
+  "name": "launch-pages-shared-app-core",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/launch-pages/shared/app-core/src",
+  "prefix": "lx",
+  "projectType": "library",
+  "tags": ["type:shared", "scope:launch"],
+  "targets": {}
+}

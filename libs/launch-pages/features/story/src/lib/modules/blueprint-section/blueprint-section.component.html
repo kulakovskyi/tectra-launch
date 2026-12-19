@@ -1,0 +1,55 @@
+<div #grid class="lx-blueprint__grid" aria-hidden="true"></div>
+<div #slot class="lx-blueprint__slot" lxSlot="tower" aria-hidden="true"></div>
+<section class="lx-blueprint" aria-labelledby="lx-blueprint-title">
+  <h2 id="lx-blueprint-title" class="lx-visually-hidden">Why tectra</h2>
+  <div #frame class="lx-blueprint__frame">
+    <lx-cut-frame class="lx-blueprint__cut" label="Launch 01 · Rocket" cut="clamp(3rem, 11.25rem, 22%)">
+      <dl class="lx-blueprint__meta">
+        <div class="lx-blueprint__meta-clock">
+          <dt class="lx-visually-hidden">Countdown</dt>
+          <dd><i class="lx-blueprint__dot"></i><span #countdown>T-00:00:10</span></dd>
+        </div>
+        <div>
+          <dt>FORMAT</dt>
+          <dd>{{ copy.format }}</dd>
+        </div>
+        <div class="lx-blueprint__meta-date">
+          <dt>DATE</dt>
+          <dd>{{ date }}</dd>
+        </div>
+      </dl>
+      <ol class="lx-blueprint__markers" aria-hidden="true">
+        @for (step of copy.steps; track step.label; let k = $index) {
+          <li #marker class="lx-blueprint__marker" [style.--k]="k">
+            <span class="lx-blueprint__marker-pill"
+              ><b>{{ step.number }}</b
+              >{{ step.label }}</span
+            >
+          </li>
+        }
+      </ol>
+    </lx-cut-frame>
+  </div>
+  <div class="lx-blueprint__steps">
+    @for (step of copy.steps; track step.label; let k = $index) {
+      <article #step class="lx-blueprint__step" [class.lx-blueprint__step--media]="k > 0">
+        @if (k === 1) {
+          <lx-cut-frame class="lx-blueprint__mini" label="Canvas 02" cut="1.1rem"
+            ><div class="lx-blueprint__mini-view" lxSlot="miniDisc"></div
+          ></lx-cut-frame>
+        }
+        @if (k === 2) {
+          <lx-cut-frame class="lx-blueprint__mini" label="Canvas 03" cut="1.1rem"
+            ><div class="lx-blueprint__mini-view" lxSlot="miniSat"></div
+          ></lx-cut-frame>
+        }
+        <div class="lx-blueprint__step-copy">
+          <h3 class="lx-blueprint__step-label">
+            <b>{{ step.number }}</b> {{ step.label }}
+          </h3>
+          <p class="lx-blueprint__step-text">{{ step.text }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>

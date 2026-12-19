@@ -1,0 +1,8 @@
+apps/launch/public/models/hubble.glb
+
+Hubble Space Telescope 3D model (3dmodel_006) from ESA/Hubble:
+https://esahubble.org/about/3d_models/
+Credit (mandatory): NASA & ESA/Hubble (M. Kornmesser)
+Used under the ESA/Hubble image and media use policy, which allows free use with the credit shown.
+Converted from OBJ to GLB (scripts/convert-obj.mjs), re-meshed normals, simplified and compressed with gltf-transform;
+materials are assigned in code by the model's material names.

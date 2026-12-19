@@ -1,0 +1,51 @@
+<section #overlay class="lx-live" aria-label="Live launch broadcast">
+  <svg #frameSvg class="lx-live__frame" aria-hidden="true">
+    <path #frameLine class="lx-live__frame-glow" d="" />
+  </svg>
+  <p class="lx-live__badge">
+    <span class="lx-live__badge-live"><i></i>{{ copy.badge }}</span>
+    <span class="lx-live__badge-title">{{ copy.title }}</span>
+  </p>
+  <div class="lx-live__chat">
+    <ol class="lx-live__messages" aria-live="polite">
+      @for (message of messages(); track message.id) {
+        <li class="lx-live__message">
+          <span class="lx-live__flag" aria-hidden="true">{{ message.flag }}</span>
+          <b [style.color]="message.color">{{ message.name }}</b>
+          <span>{{ message.text }}</span>
+        </li>
+      }
+    </ol>
+    <form class="lx-live__form" (ngSubmit)="send()">
+      <input
+        txInput
+        class="lx-live__input"
+        name="draft"
+        [(ngModel)]="draft"
+        [placeholder]="copy.send"
+        maxlength="120"
+        autocomplete="off"
+        [attr.aria-label]="copy.send"
+      />
+      <button txButton unstyled type="submit" class="lx-live__send" aria-label="Send">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M8 13V3M3.5 7.5 8 3l4.5 4.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </form>
+    <p class="lx-live__as">
+      ↪ {{ copy.sendAs }} <span aria-hidden="true">{{ me.flag }}</span> <b [style.color]="me.color">{{ me.name }}</b> ({{ copy.edit }})
+    </p>
+  </div>
+  <div class="lx-live__camera">
+    <div class="lx-live__camera-view" lxSlot="pip"></div>
+    <span class="lx-live__camera-label"><span aria-hidden="true">🇺🇦</span> {{ copy.crew }}</span>
+  </div>
+</section>

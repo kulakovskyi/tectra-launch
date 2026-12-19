@@ -1,0 +1,16 @@
+name: Idea
+description: A new scene, effect or anything else for the launch.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What the launch should do and why.
+    validations:
+      required: true
+  - type: textarea
+    id: kit
+    attributes:
+      label: Which part of tectra does it show off?
+      description: Optional — scenes work best when they demonstrate a package or component.

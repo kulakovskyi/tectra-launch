@@ -1,0 +1,12 @@
+3D models in apps/launch/public/models
+
+saturn-v.glb     NASA 3D Resources, "Saturn V" (NASA / Michael D. Carbajal)
+launcher.glb     NASA 3D Resources, "Mobile Launcher (assembled)"
+astronaut.glb    NASA 3D Resources, "Z2 Spacesuit"
+
+Source: https://science.nasa.gov/3d-resources/
+NASA provides these models free to download and use. Their use follows the
+NASA Images and Media Usage Guidelines:
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+NASA does not endorse this site. The models were re-compressed (meshopt,
+WebP textures) with gltf-transform; the shapes and textures are NASA's.
